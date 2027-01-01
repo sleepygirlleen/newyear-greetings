@@ -25,6 +25,12 @@
       const go = el.querySelector(".countdown-go");
 
       nums.forEach((num) => {
+        tl.call(() => {
+          document.dispatchEvent(new CustomEvent("newyear:countdown", {
+            detail: { number: num.textContent },
+          }));
+        });
+
         tl.fromTo(num,
           { scale: 0, opacity: 0, rotation: -180 },
           { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }
