@@ -58,7 +58,7 @@ const CONFIG = {
     },
     {
       type: "greeting",
-      title: "Halo",
+      title: "Halo Semuanya! ✨",
       // subtitle: "Happy New Year! <span>🎉</span>",
     },
     {
@@ -100,8 +100,9 @@ const CONFIG = {
     },
     {
       type: "closing",
-      text: "Let's make a wish!",
-      // replayText: "Okay, that's it for now, tell me if you liked it 😊",
+      text: "Ada bintang jatuh, ayo kita buat harapan untuk tahun ini",
+      blowText: "Buat harapan ✨",
+      replayText: "Lihat lagi",
     },
   ],
 };

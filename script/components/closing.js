@@ -12,27 +12,23 @@
       div.className = "section section-closing";
 
       div.innerHTML = `
-        <p class="closing-text">
-          ${section.text || "Let's make a wish!"}
-        </p>
-
-        <div class="candle-wrap">
-
-          <span class="candle-smoke">💨</span>
-
-          <span class="candle-flame">🔥</span>
-
-          <div class="candle-stick"></div>
-
-          <button class="blow-btn" type="button">
-            ${section.blowText || "Tiup lilinnya 🕯️"}
-          </button>
-
+        <div class="meteor-field" aria-hidden="true">
+          <span class="meteor meteor-one" aria-hidden="true"></span>
+          <span class="meteor meteor-two" aria-hidden="true"></span>
+          <span class="meteor meteor-three" aria-hidden="true"></span>
         </div>
 
-        <p class="replay-btn">
-          ${section.replayText || "Replay"}
-        </p>
+        <div class="closing-content">
+          <p class="closing-text">
+            ${section.text || "Let's make a wish!"}
+          </p>
+          <button class="wish-btn" type="button">
+            ${section.blowText || "Buat harapan ✨"}
+          </button>
+          <p class="replay-btn">
+            ${section.replayText || "Replay"}
+          </p>
+        </div>
       `;
 
       container.appendChild(div);
@@ -49,9 +45,9 @@
         skewX: "15deg"
       };
 
-      const flame = el.querySelector(".candle-flame");
-      const smoke = el.querySelector(".candle-smoke");
-      const blowBtn = el.querySelector(".blow-btn");
+      const meteors = el.querySelectorAll(".meteor");
+      const content = el.querySelector(".closing-content");
+      const wishBtn = el.querySelector(".wish-btn");
       const replay = el.querySelector(".replay-btn");
 
       gsap.set(replay, {
@@ -59,80 +55,41 @@
         pointerEvents: "none"
       });
 
-      gsap.set(smoke, {
-        opacity: 0
-      });
-
       tl.from(
-        el.querySelectorAll(".closing-text, .candle-wrap"),
+        content,
         {
           duration: 1,
           ...ideaIn,
-          stagger: 0.6
         }
       ).call(() => {
-
-        gsap.to(flame, {
-          duration: 0.6,
-          scale: 1.15,
-          y: -2,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut"
+        meteors.forEach((meteor) => {
+          meteor.classList.add("is-moving");
         });
-
       });
 
-      // =========================
-      // BLOW CANDLE
-      // =========================
+      wishBtn.addEventListener("click", () => {
+        wishBtn.disabled = true;
+        wishBtn.style.opacity = "0.4";
+        wishBtn.style.pointerEvents = "none";
+        meteors.forEach((meteor) => {
+          meteor.classList.remove("is-moving");
+        });
 
-      blowBtn.addEventListener("click", () => {
-
-        blowBtn.disabled = true;
-        blowBtn.style.opacity = "0.4";
-        blowBtn.style.pointerEvents = "none";
-
-        gsap.killTweensOf(flame);
-
-        gsap
-          .timeline()
-          .to(flame, {
-            duration: 0.3,
+        gsap.timeline()
+          .to(meteors, {
+            duration: 0.5,
             scale: 0,
-            y: -14,
-            rotation: 20,
             opacity: 0,
+            stagger: 0.08,
             ease: "power2.in"
           })
-
-          .to(
-            smoke,
-            {
-              duration: 0.5,
-              opacity: 1,
-              y: -20,
-              ease: "power1.out"
-            },
-            "-=0.1"
-          )
-
-          .to(smoke, {
-            duration: 0.8,
-            opacity: 0,
-            y: -40,
-            ease: "power1.in"
-          })
-
           .to(replay, {
             duration: 0.4,
             opacity: 1
           })
-
           .set(replay, {
             pointerEvents: "auto"
           });
-
       });
 
       // =========================
