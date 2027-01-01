@@ -24,19 +24,6 @@ php -S 127.0.0.1:8080
 
 Buka `http://127.0.0.1:8080/`. Alternatifnya, gunakan **Open with Live Server** pada `index.html` di VS Code.
 
-> Alamat `localhost` hanya bisa dibuka dari komputermu sendiri. Untuk membagikan halaman kepada teman, publikasikan project terlebih dahulu.
-
-## 🌐 Bagikan ke Teman dengan GitHub Pages
-
-1. Unggah project ke repository GitHub. Pastikan tidak ada informasi pribadi yang tidak ingin dipublikasikan.
-2. Buka **Settings → Pages** pada repository.
-3. Pada **Build and deployment**, pilih **Deploy from a branch**.
-4. Pilih branch utama (biasanya `main`) dan folder `/(root)`, lalu tekan **Save**.
-5. Setelah deployment selesai, bagikan URL yang ditampilkan GitHub Pages. Bentuk URL biasanya `https://USERNAME.github.io/NAMA-REPOSITORY/`.
-
-Project menggunakan path relatif untuk file lokal, jadi dapat di-host pada root maupun subfolder GitHub Pages.
-Setelah URL aktif, kamu juga bisa membuat QR code dari tautan tersebut agar mudah dibagikan langsung ke teman.
-
 ## 📝 Konfigurasi
 
 Teks, urutan scene, tema, dan gambar maskot dikelola di `config.js`.
