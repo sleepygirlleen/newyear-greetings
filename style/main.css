@@ -119,6 +119,80 @@ body::after {
   visibility: visible;
 }
 
+/* ── New Year Mascot ──────────────────────────────────────────── */
+.section-mascot {
+  position: fixed !important;
+  inset: auto auto 1rem 1rem;
+  z-index: 20;
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0;
+  visibility: visible !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mascot-art {
+  position: relative;
+  width: clamp(94px, 11vw, 132px);
+  aspect-ratio: 840 / 768;
+  transition: width 0.35s ease;
+}
+
+.section-mascot[data-pose="wish"] .mascot-art {
+  width: clamp(120px, 14vw, 152px);
+}
+
+.section-mascot[data-pose="chat"] .mascot-art {
+  width: clamp(112px, 13vw, 144px);
+}
+
+.section-mascot[data-pose="countdown"] .mascot-art {
+  width: clamp(110px, 13vw, 144px);
+}
+
+.section-mascot[data-pose="fulfilled"] .mascot-art {
+  width: clamp(130px, 15vw, 162px);
+}
+
+.mascot-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 0.28s ease, transform 0.35s ease;
+}
+
+.mascot-image.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.mascot-bubble {
+  position: absolute;
+  left: calc(100% + 10px);
+  bottom: 4px;
+  width: max-content;
+  max-width: min(220px, 58vw);
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(247, 215, 122, 0.32);
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(7, 17, 31, 0.92);
+  color: var(--text);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 .section-closing {
   position: absolute;
   inset: 0;
@@ -381,6 +455,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: 4;
+  visibility: visible;
 }
 
 .firework-spark {
@@ -512,6 +587,37 @@ body::after {
     padding: 1.2rem 1rem;
   }
 
+  .section-mascot {
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0;
+  }
+
+  .mascot-art {
+    width: 82px;
+  }
+
+  .section-mascot[data-pose="wish"] .mascot-art {
+    width: 102px;
+  }
+
+  .section-mascot[data-pose="chat"] .mascot-art {
+    width: 94px;
+  }
+
+  .section-mascot[data-pose="countdown"] .mascot-art {
+    width: 94px;
+  }
+
+  .section-mascot[data-pose="fulfilled"] .mascot-art {
+    width: 108px;
+  }
+
+  .mascot-bubble {
+    max-width: min(190px, 58vw);
+    font-size: 0.72rem;
+  }
+
   .text-box {
     width: 94%;
     padding: 1.2rem;
@@ -546,6 +652,10 @@ body::after {
 @media screen and (max-height: 500px) {
   .section {
     padding: 0.5rem 1rem;
+  }
+
+  .section-mascot {
+    padding: 0;
   }
 
   .greeting-title {

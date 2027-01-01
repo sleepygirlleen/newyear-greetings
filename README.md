@@ -85,6 +85,7 @@ sections: [
 | `ideas` | Beberapa kalimat yang muncul bertahap | `lines`, `bigLetters` |
 | `quote` | Kartu kutipan bergaya glassmorphism | `text`, `author` |
 | `stars` | Bintang berkelap-kelip sebagai latar | `count` |
+| `mascot` | Maskot kucing yang berganti pose per scene | `cheerImage`, `wishImage`, `chatImage`, `countdownImage`, `fulfilledImage`, `introText` |
 | `fireworks` | Kembang api berwarna | `count` |
 | `balloons` | Balon yang melayang | `count` |
 | `profile` | Ucapan Tahun Baru | `wishTitle`, `wishText` |
@@ -162,6 +163,7 @@ happybirthday/
 │       ├── ideas.js
 │       ├── quote.js
 │       ├── stars.js
+│       ├── mascot.js
 │       ├── fireworks.js
 │       ├── balloons.js
 │       ├── profile.js
@@ -171,6 +173,11 @@ happybirthday/
 ├── style/
 │   └── main.css
 ├── img/
+│   ├── new-year-cat-cheer.png
+│   ├── new-year-cat-wish.png
+│   ├── new-year-cat-chat.png
+│   ├── new-year-cat-countdown.png
+│   └── new-year-cat-fulfilled.png
 └── music/
 ```
 

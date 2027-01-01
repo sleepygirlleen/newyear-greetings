@@ -12,6 +12,7 @@
  *   "quote"         → Styled quote card with optional author
  *   "countdown"     → Animated 3-2-1 countdown
  *   "stars"         → Twinkling stars background
+ *   "mascot"        → Persistent New Year cat mascot
  *   "fireworks"     → Colorful firework sparks burst
  *   "balloons"      → Floating balloon animation
  *   "profile"       → Profile photo with birthday wish
@@ -57,6 +58,15 @@ const CONFIG = {
       count: 55,
     },
     {
+      type: "mascot",
+      cheerImage: "./img/new-year-cat-cheer.png",
+      wishImage: "./img/new-year-cat-wish.png",
+      chatImage: "./img/new-year-cat-chat.png",
+      countdownImage: "./img/new-year-cat-countdown.png",
+      fulfilledImage: "./img/new-year-cat-fulfilled.png",
+      introText: "Hai! Aku temani kamu menyambut tahun baru ✨",
+    },
+    {
       type: "greeting",
       title: "Halo Semuanya! ✨",
       // subtitle: "Happy New Year! <span>🎉</span>",
@@ -92,11 +102,7 @@ const CONFIG = {
     },
     {
       type: "fireworks",
-      count: 24,
-    },
-    {
-      type: "confetti",
-      count: 9,
+      count: 36,
     },
     {
       type: "closing",

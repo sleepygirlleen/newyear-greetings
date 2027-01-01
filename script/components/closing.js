@@ -49,6 +49,7 @@
       const content = el.querySelector(".closing-content");
       const wishBtn = el.querySelector(".wish-btn");
       const replay = el.querySelector(".replay-btn");
+      const mascotBubble = document.querySelector(".mascot-bubble");
 
       gsap.set(replay, {
         opacity: 0,
@@ -65,12 +66,26 @@
         meteors.forEach((meteor) => {
           meteor.classList.add("is-moving");
         });
+
+        if (mascotBubble) {
+          mascotBubble.textContent = "Yuk, buat satu harapan! ✨";
+          gsap.killTweensOf(mascotBubble);
+          gsap.fromTo(
+            mascotBubble,
+            { opacity: 0, y: 6 },
+            { opacity: 1, y: 0, duration: 0.35 }
+          );
+        }
       });
 
       wishBtn.addEventListener("click", () => {
         wishBtn.disabled = true;
         wishBtn.style.opacity = "0.4";
         wishBtn.style.pointerEvents = "none";
+        document.dispatchEvent(new CustomEvent("newyear:wish-fulfilled"));
+        if (mascotBubble) {
+          mascotBubble.textContent = "Semoga harapanmu terwujud! ✨";
+        }
         meteors.forEach((meteor) => {
           meteor.classList.remove("is-moving");
         });

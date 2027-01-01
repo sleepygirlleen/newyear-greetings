@@ -104,11 +104,14 @@ function buildTimeline(rendered) {
     // punya pointer-events sendiri di CSS dan tidak boleh ikut mekanisme ini,
     // karena .section.active { pointer-events: auto } bisa override dan
     // menutupi klik ke section lain yang tampil bersamaan.
-    if (!isOverlay) {
-      tl.call(() => {
+    tl.call(() => {
+      if (!isOverlay) {
         el.classList.add("active");
-      });
-    }
+      }
+      document.dispatchEvent(
+        new CustomEvent("newyear:scene", { detail: { type: section.type } })
+      );
+    });
 
     comp.animate(tl, el, CONFIG);
 
