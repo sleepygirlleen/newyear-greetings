@@ -105,7 +105,7 @@ sections: [
   { type: "chatbox", messages: ["Hai Semuanya! ✨"], buttonText: "Lanjut" },
   { type: "profile", wishTitle: "Happy New Year 2027!", wishText: "Semoga impianmu terwujud." },
   { type: "fireworks", count: 36 },
-  { type: "shootingstars", text: "Ada bintang jatuh, ayo kita buat harapan untuk tahun ini" },
+  { type: "shootingstars", text: "Eh, lihat! Ada bintang jatuh!" },
   { type: "game", target: 5, duration: 15, interactive: true },
   { type: "closing", text: "Semoga harapanmu terwujud di tahun ini." },
 ]

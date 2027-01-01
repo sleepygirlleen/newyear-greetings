@@ -24,9 +24,7 @@
               Tulis harapanmu untuk tahun ini
               <textarea class="wish-input" maxlength="180" required></textarea>
             </label>
-            <p class="wish-storage-note">
-              Disimpan hanya di browser ini, tidak dikirim kepada pembuat halaman.
-            </p>
+
             <p class="wish-error" role="status" aria-live="polite"></p>
             <button class="wish-submit" type="submit">Simpan harapan ✨</button>
           </form>

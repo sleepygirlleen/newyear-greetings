@@ -109,7 +109,7 @@ const CONFIG = {
     },
     {
       type: "shootingstars",
-      text: "Ada bintang jatuh, ayo kita buat harapan untuk tahun ini",
+      text: "Eh, lihat. Ada bintang jatuh!",
     },
     {
       type: "game",
