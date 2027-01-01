@@ -6,7 +6,9 @@ Halaman ucapan Tahun Baru interaktif, dibuat dengan **Vanilla JavaScript** dan *
 
 - 🎆 Hitung mundur, confetti kertas, bintang, dan tiga burst kembang api
 - 💬 Pesan interaktif dengan efek mengetik
-- 🐱 Maskot kucing berganti pose saat countdown, chat, kembang api, dan membuat harapan
+- 🎮 Mini-game menangkap lima bintang dalam 15 detik
+- ✨ Form harapan yang menyimpannya di browser pengunjung
+- 🐱 Maskot kucing berganti pose saat countdown, chat, game, dan membuat harapan
 - 🌙 Tampilan gelap dan terang
 - 🎨 Tema malam elegan dengan aksen emas dan biru es
 - 📱 Mendukung layar desktop, mobile, dan landscape
@@ -81,6 +83,7 @@ Maskot ditempatkan dalam scene `mascot`. Ganti file gambar dengan PNG transparan
   chatImage: "./img/new-year-cat-chat.png",
   countdownImage: "./img/new-year-cat-countdown.png",
   fulfilledImage: "./img/new-year-cat-fulfilled.png",
+  sadImage: "./img/new-year-cat-sad.png",
   introText: "Hai! Aku temani kamu menyambut tahun baru ✨",
 }
 ```
@@ -102,7 +105,9 @@ sections: [
   { type: "chatbox", messages: ["Hai Semuanya! ✨"], buttonText: "Lanjut" },
   { type: "profile", wishTitle: "Happy New Year 2027!", wishText: "Semoga impianmu terwujud." },
   { type: "fireworks", count: 36 },
-  { type: "closing", text: "Ada bintang jatuh, ayo kita buat harapan untuk tahun ini" },
+  { type: "shootingstars", text: "Ada bintang jatuh, ayo kita buat harapan untuk tahun ini" },
+  { type: "game", target: 5, duration: 15, interactive: true },
+  { type: "closing", text: "Semoga harapanmu terwujud di tahun ini." },
 ]
 ```
 
@@ -118,18 +123,27 @@ sections: [
 | `countdown` | Hitung mundur; maskot memantul mengikuti angka | `from`, `goText` |
 | `announcement` | Kalimat pengumuman utama | `text` |
 | `chatbox` | Pesan interaktif dengan animasi mengetik dan pose chat maskot | `messages`, `buttonText`, `interactive` |
+| `shootingstars` | Adegan meteor jatuh sebelum mini-game | `text` |
+| `game` | Mini-game menangkap bintang sebelum waktu habis | `target`, `duration`, `interactive` |
 | `ideas` | Beberapa kalimat yang muncul bertahap | `lines`, `bigLetters` |
 | `quote` | Kartu kutipan bergaya glassmorphism | `text`, `author` |
 | `stars` | Bintang berkelap-kelip sebagai latar | `count` |
-| `mascot` | Maskot kucing yang berganti pose per scene | `cheerImage`, `wishImage`, `chatImage`, `countdownImage`, `fulfilledImage`, `introText` |
+| `mascot` | Maskot kucing yang berganti pose per scene, termasuk saat kalah di game | `cheerImage`, `wishImage`, `chatImage`, `countdownImage`, `fulfilledImage`, `sadImage`, `introText` |
 | `fireworks` | Tiga burst kembang api dengan percikan radial | `count` |
 | `balloons` | Balon yang melayang | `count` |
 | `profile` | Ucapan Tahun Baru | `wishTitle`, `wishText` |
 | `paperconfetti` | Potongan kertas confetti | `count` |
 | `confetti` | Confetti berbentuk lingkaran | `count` |
-| `closing` | Ajakan membuat harapan, meteor, dan tombol replay | `text`, `replayText`, `blowText` |
+| `closing` | Form harapan dan tombol replay | `text`, `replayText`, `blowText` |
 
-Saat tombol **Buat harapan** ditekan, meteor menghilang, maskot berganti ke pose harapan terkabul, dan tombol replay muncul.
+### Game dan harapan
+
+- Setelah adegan meteor, game meminta pengunjung menangkap jumlah bintang sesuai `target` sebelum waktu `duration` habis. Setelah menang, tekan **Lanjut** untuk meneruskan ucapan; jika waktu habis, game dapat dicoba lagi.
+- Judul dan subtitle muncul bergantian di tengah. Game dimulai otomatis sekitar enam detik kemudian; skor dan waktu baru tampil saat permainan dimulai. Jika gagal, maskot memakai pose sedih.
+- Tombol **Buat harapan** membuka formulir. Harapan tidak boleh kosong dan dibatasi hingga 180 karakter.
+- Harapan disimpan di `localStorage` browser yang digunakan dan ditampilkan pada halaman setelah disimpan. Harapan berikutnya pada browser yang sama akan menggantikan harapan sebelumnya.
+- Penyimpanan bersifat lokal di perangkat/browser pengunjung, bukan dikirim ke pemilik halaman. GitHub Pages tidak menyediakan backend untuk mengumpulkan harapan.
+- Setelah harapan tersimpan, maskot berganti ke pose harapan terkabul dan tombol replay muncul.
 
 ### Contoh greeting
 
@@ -207,6 +221,8 @@ happybirthday/
 │       ├── profile.js
 │       ├── paperconfetti.js
 │       ├── confetti.js
+│       ├── game.js
+│       ├── shootingstars.js
 │       └── closing.js
 ├── style/
 │   └── main.css
@@ -215,7 +231,8 @@ happybirthday/
 │   ├── new-year-cat-wish.png
 │   ├── new-year-cat-chat.png
 │   ├── new-year-cat-countdown.png
-│   └── new-year-cat-fulfilled.png
+│   ├── new-year-cat-fulfilled.png
+│   └── new-year-cat-sad.png
 └── music/                     ← Berkas musik lama; saat ini tidak digunakan
 ```
 

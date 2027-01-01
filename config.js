@@ -13,6 +13,8 @@
  *   "countdown"     → Animated 3-2-1 countdown
  *   "stars"         → Twinkling stars background
  *   "mascot"        → Persistent New Year cat mascot
+ *   "game"          → Catch falling stars mini-game
+ *   "shootingstars" → Falling shooting stars scene
  *   "fireworks"     → Colorful firework sparks burst
  *   "balloons"      → Floating balloon animation
  *   "profile"       → Profile photo with birthday wish
@@ -64,6 +66,7 @@ const CONFIG = {
       chatImage: "./img/new-year-cat-chat.png",
       countdownImage: "./img/new-year-cat-countdown.png",
       fulfilledImage: "./img/new-year-cat-fulfilled.png",
+      sadImage: "./img/new-year-cat-sad.png",
       introText: "Hai! Aku temani kamu menyambut tahun baru ✨",
     },
     {
@@ -105,8 +108,18 @@ const CONFIG = {
       count: 36,
     },
     {
-      type: "closing",
+      type: "shootingstars",
       text: "Ada bintang jatuh, ayo kita buat harapan untuk tahun ini",
+    },
+    {
+      type: "game",
+      target: 5,
+      duration: 15,
+      interactive: true,
+    },
+    {
+      type: "closing",
+      text: "Semoga harapanmu terwujud di tahun ini.",
       blowText: "Buat harapan ✨",
       replayText: "Lihat lagi",
     },

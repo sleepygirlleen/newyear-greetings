@@ -17,6 +17,7 @@
         { name: "chat", src: section.chatImage || "./img/new-year-cat-chat.png" },
         { name: "countdown", src: section.countdownImage || "./img/new-year-cat-countdown.png" },
         { name: "fulfilled", src: section.fulfilledImage || "./img/new-year-cat-fulfilled.png" },
+        { name: "sad", src: section.sadImage || "./img/new-year-cat-sad.png" },
       ];
 
       div.innerHTML = `
@@ -48,6 +49,8 @@
         paperconfetti: "cheer",
         announcement: "cheer",
         chatbox: "chat",
+        game: "cheer",
+        shootingstars: "wish",
         profile: "wish",
         fireworks: "cheer",
         confetti: "cheer",
@@ -83,6 +86,14 @@
 
       document.addEventListener("newyear:wish-fulfilled", () => {
         setPose("fulfilled");
+      });
+
+      document.addEventListener("newyear:game-start", () => {
+        setPose("cheer");
+      });
+
+      document.addEventListener("newyear:game-over", () => {
+        setPose("sad");
       });
 
       document.addEventListener("newyear:countdown", () => {
