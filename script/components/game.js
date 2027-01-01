@@ -73,7 +73,7 @@
       function spawnStar() {
         if (!playing) return;
 
-        const starSize = 48;
+        const starSize = 64;
         const maxLeft = Math.max(0, arena.clientWidth - starSize);
         star.style.left = `${Math.random() * maxLeft}px`;
         star.hidden = false;
@@ -132,7 +132,7 @@
         duration: 5.5,
       }).call(startGame);
 
-      star.addEventListener("click", () => {
+      function catchStar() {
         if (!playing) return;
         captured += 1;
         starTween.kill();
@@ -143,6 +143,20 @@
           endGame(true);
         } else {
           spawnId = window.setTimeout(spawnStar, 160);
+        }
+      }
+
+      let lastPointerActivation = 0;
+      star.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+        event.preventDefault();
+        lastPointerActivation = Date.now();
+        catchStar();
+      });
+
+      star.addEventListener("click", (event) => {
+        if (event.detail === 0 || Date.now() - lastPointerActivation > 800) {
+          catchStar();
         }
       });
 

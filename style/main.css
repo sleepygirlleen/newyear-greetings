@@ -444,15 +444,15 @@ body::after {
   right: 1rem;
   bottom: 0.5rem;
   left: clamp(110px, 16vw, 200px);
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .game-star {
   position: absolute;
   top: 0;
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   place-items: center;
   border: 0;
   background: transparent;
@@ -462,6 +462,10 @@ body::after {
   cursor: pointer;
   filter: drop-shadow(0 0 12px rgba(247, 215, 122, 0.85));
   pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .game-star:hover {
