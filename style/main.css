@@ -414,7 +414,8 @@ body::after {
 }
 
 .game-control,
-.wish-submit {
+.wish-submit,
+.wish-download {
   border: 0;
   border-radius: 10px;
   padding: 0.6rem 1.25rem;
@@ -431,7 +432,8 @@ body::after {
 }
 
 .game-control:hover,
-.wish-submit:hover {
+.wish-submit:hover,
+.wish-download:hover {
   transform: scale(1.04);
 }
 
@@ -705,6 +707,8 @@ body::after {
 
 .wish-form[hidden],
 .wish-result[hidden],
+.wish-download[hidden],
+.wish-download-error[hidden],
 .wish-btn[hidden],
 .section-closing .closing-text[hidden],
 .mascot-bubble[hidden],
@@ -741,7 +745,8 @@ body::after {
 }
 
 .wish-storage-note,
-.wish-error {
+.wish-error,
+.wish-download-error {
   margin: 0;
   padding: 0 !important;
   font-size: 0.78rem !important;
@@ -757,7 +762,15 @@ body::after {
   color: #ffb4ab;
 }
 
+.wish-download-error {
+  color: #ffb4ab;
+}
+
 .wish-submit {
+  justify-self: center;
+}
+
+.wish-download {
   justify-self: center;
 }
 

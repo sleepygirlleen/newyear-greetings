@@ -141,7 +141,8 @@ sections: [
 - Setelah adegan meteor, game meminta pengunjung menangkap jumlah bintang sesuai `target` sebelum waktu `duration` habis. Setelah menang, tekan **Lanjut** untuk meneruskan ucapan; jika waktu habis, game dapat dicoba lagi.
 - Judul dan subtitle muncul bergantian di tengah. Game dimulai otomatis sekitar enam detik kemudian; skor dan waktu baru tampil saat permainan dimulai. Jika gagal, maskot memakai pose sedih.
 - Tombol **Buat harapan** membuka formulir. Harapan tidak boleh kosong dan dibatasi hingga 180 karakter.
-- Harapan disimpan di `localStorage` browser yang digunakan dan ditampilkan pada halaman setelah disimpan. Harapan berikutnya pada browser yang sama akan menggantikan harapan sebelumnya.
+- Harapan disimpan di `localStorage` browser yang digunakan, ditampilkan setelah disimpan, dan dimuat kembali saat halaman dibuka di browser yang sama. Penyimpanan terpisah per browser/perangkat.
+- Setelah menyimpan harapan, pengunjung dapat mengunduh kartu harapannya sebagai file PNG ke perangkat mereka. Gambar dibuat di browser dan tidak dikirim ke server.
 - Penyimpanan bersifat lokal di perangkat/browser pengunjung, bukan dikirim ke pemilik halaman. GitHub Pages tidak menyediakan backend untuk mengumpulkan harapan.
 - Setelah harapan tersimpan, maskot berganti ke pose harapan terkabul dan tombol replay muncul.
 
