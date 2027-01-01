@@ -25,12 +25,7 @@
     },
 
     animate(tl, el) {
-      tl.fromTo(
-        el,
-        { opacity: 0 },
-        { opacity: 1, duration: 1 }
-      )
-      .to(el, { opacity: 0, duration: 1 }, "+=4");
+      tl.set(el, { opacity: 1 });
     },
   };
 })();

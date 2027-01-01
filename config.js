@@ -27,8 +27,8 @@
 
 const CONFIG = {
   // ── Recipient Info ────────────────────────────────────────────
-  name: "Theresia Rachel Gunawan",
-  music: "./music/hbd.mpeg",      // Place your music in the music/ folder
+  name: "",
+  // music: "./music/hbd.mpeg",      // Place your music in the music/ folder
 
   // ── Theme Colors ──────────────────────────────────────────────
   // A toggle button lets the viewer switch between dark & light mode.
@@ -58,8 +58,8 @@ const CONFIG = {
     },
     {
       type: "greeting",
-      title: "Hi",
-      subtitle: "Happy New Year! <span>🎉</span>",
+      title: "Halo",
+      // subtitle: "Happy New Year! <span>🎉</span>",
     },
     {
       type: "countdown",
@@ -72,12 +72,12 @@ const CONFIG = {
     },
     {
       type: "announcement",
-      text: "Selamat Tahun Baru, Sahabatku",
+      text: "Selamat Tahun Baru 2027!",
     },
     {
       type: "chatbox",
       messages: [
-        "Hai Achel! ✨",
+        "Hai Semuanya! ✨",
         "Selamat menyambut tahun baru 2027.",
         "Semoga tahun ini membawa kesehatan, kebahagiaan, dan banyak kesempatan baik.",
         "Mari mulai babak baru dengan harapan yang lebih besar! 🥂"

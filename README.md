@@ -31,7 +31,7 @@ Semua teks dan pengaturan tema dikelola di `config.js`.
 ### 1. Ubah Nama Penerima
 
 ```javascript
-name: "Theresia Rachel Gunawan",
+name: " ",
 music: "./music/hbd.mpeg",
 ```
 

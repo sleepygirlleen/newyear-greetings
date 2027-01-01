@@ -50,13 +50,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   applyTheme(currentMode);
   createThemeToggle();
 
-  // Set music source
-  const audio = document.querySelector(".song");
-  if (audio && CONFIG.music) {
-    audio.querySelector("source").src = CONFIG.music;
-    audio.load();
-  }
-
   // Determine unique component types
   const types = [...new Set(CONFIG.sections.map((s) => s.type))];
 
@@ -83,24 +76,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     rendered.push({ el, comp, section });
   });
 
-  // SweetAlert music prompt
-  const isDark = currentMode === "dark";
-  Swal.fire({
-    title: "Play music in the background?",
-    icon: "question",
-    showCancelButton: true,
-    confirmButtonColor: CONFIG.colors.accent || "#3085d6",
-    cancelButtonColor: "#888",
-    confirmButtonText: "Yes!",
-    cancelButtonText: "No",
-    background: isDark ? "#1e293b" : "#ffffff",
-    color: isDark ? "#f1f5f9" : "#1e293b",
-  }).then((result) => {
-    if (result.isConfirmed && audio) {
-      audio.play().catch(() => {});
-    }
-    buildTimeline(rendered);
-  });
+  // Start the greeting animation immediately without an audio prompt.
+  buildTimeline(rendered);
 });
 
 // ── Timeline Builder ─────────────────────────────────────────────
