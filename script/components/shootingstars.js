@@ -13,7 +13,7 @@
         </div>
         <div class="shootingstars-content">
           <p class="shootingstars-text">
-            ${section.text || "Eh, lihat. Ada bintang jatuh!"}
+            ${section.text || "Eh, lihat! Ada bintang jatuh ✨"}
           </p>
         </div>
       `;
